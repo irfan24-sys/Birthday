@@ -99,12 +99,12 @@ const REASONS = [
 ];
 
 const PHOTOS = [
-  { src: "/photos/1.jpg", caption: "My favourite girl ❤️" },
-  { src: "/photos/2.jpg", caption: "That beautiful smile 🥹" },
-  { src: "/photos/3.jpg", caption: "My forever favourite 💕" },
-  { src: "/photos/4.jpg", caption: "A little piece of happiness 🌷" },
-  { src: "/photos/5.jpg", caption: "You and your cuteness 🧸" },
-  { src: "/photos/6.jpg", caption: "Us, always and forever ✨" },
+  { src: "/photos/2.jpeg", caption: "My favourite girl ❤️" },
+  { src: "/photos/6.jpeg", caption: "That beautiful smile 🥹" },
+  { src: "/photos/3.jpeg", caption: "My forever favourite 💕" },
+  { src: "/photos/1.jpeg", caption: "A little piece of happiness 🌷" },
+  { src: "/photos/4.jpeg", caption: "You and your cuteness 🧸" },
+  { src: "/photos/5.jpeg", caption: "Us, always and forever ✨" },
 ];
 
 const QUESTIONS = [
@@ -413,6 +413,32 @@ export default function Home() {
               <br />
               It's a little journey through our eight years.
             </p>
+
+            {/* OUR MEMORY VIDEO — DISPLAYED IN A HERO VIDEO PANEL */}
+            <div className="memory-video-board">
+              <div className="memory-video-heading">
+                <span className="video-live-dot" />
+                <span>A LITTLE VIDEO, JUST FOR YOU</span>
+                <span className="video-heading-heart">♥</span>
+              </div>
+
+              <video
+                className="memory-video"
+                controls
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+              >
+                <source src="/memories1.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+
+              <p className="memory-video-caption">
+                A few moments, a thousand memories. ❤️
+              </p>
+            </div>
 
             <a href="#eight-years" className="scroll-link">
               Discover our story ↓
@@ -1010,7 +1036,7 @@ button:disabled {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 .float-item {
@@ -1045,8 +1071,8 @@ button:disabled {
   gap: 25px;
   text-align: center;
   background:
-    radial-gradient(ellipse at 50% 40%,#873b9950,transparent 65%),
-    #190b27;
+    radial-gradient(ellipse at 50% 40%, #873b9950, transparent 65%),
+    transparent;
 }
 
 .opening-stars {
@@ -1215,6 +1241,64 @@ button:disabled {
   color: #bfa4ce;
   font-size: .7rem;
   letter-spacing: 3px;
+}
+
+/* VIDEO BOARD IN THE BIRTHDAY HERO */
+.memory-video-board {
+  width: min(760px, 92vw);
+  margin: 12px auto 8px;
+  padding: 13px;
+  border: 1px solid #ffb7d455;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #ffffff18, #ffffff08);
+  box-shadow: 0 22px 65px #0005, 0 0 35px #ff5d9e20;
+  backdrop-filter: blur(12px);
+  animation: pop .8s both;
+}
+
+.memory-video-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 5px 8px 13px;
+  color: #ffd3e5;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.video-live-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #ff72a9;
+  box-shadow: 0 0 12px #ff72a9;
+  animation: pulseGlow 1.5s infinite;
+}
+
+.video-heading-heart {
+  color: #ff8fbd;
+  font-size: 1rem;
+}
+
+.memory-video {
+  display: block;
+  width: 100%;
+  max-height: 430px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 16px;
+  background: #100719;
+  box-shadow: 0 10px 30px #0005;
+}
+
+.memory-video-caption {
+  padding: 12px 5px 2px;
+  color: #e9c9dc;
+  font-family: cursive;
+  font-size: 1.25rem;
 }
 
 /* SECTIONS */
@@ -1975,6 +2059,21 @@ button:disabled {
 /* RESPONSIVE */
 
 @media(max-width:700px) {
+  .memory-video-board {
+    width: 100%;
+    padding: 9px;
+    border-radius: 18px;
+  }
+
+  .memory-video-heading {
+    font-size: .62rem;
+    letter-spacing: 1.5px;
+  }
+
+  .memory-video {
+    border-radius: 12px;
+  }
+
   .section {
     padding: 80px 18px;
   }
